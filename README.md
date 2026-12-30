@@ -114,7 +114,7 @@ pip install lxml pytest
 python -m pytest -q -rs
 ```
 
-The tests also run on every push through GitHub Actions. The WSDL is not in the repository, so the schema tests are skipped there, and the run says so: 44 tests run and 39 are skipped. The schema results above are from a local run.
+A GitHub Actions workflow runs the tests on every push. The WSDL is not in the repository, so the schema tests are skipped there and the run prints why. Without the WSDL, 44 tests run and 39 are skipped. The schema results above are from a local run with both WSDL versions present.
 
 `samples/` holds the two input files, a real report for each, and one real request of each kind.
 
