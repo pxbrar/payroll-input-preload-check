@@ -86,6 +86,20 @@ def request(rows: list[dict[str, str]], version: str) -> etree._Element:
     return root
 
 
+def import_request(rows: list[dict[str, str]], version: str, default_batch_id: str) -> etree._Element:
+    """An Import_Payroll_Input_Request: the bulk operation, with every row in one request.
+
+    The schema requires Default_Batch_ID here. A row's own batch ID, when it has
+    one, is still written on that row.
+    """
+    root = etree.Element(f"{WD}Import_Payroll_Input_Request", nsmap={"wd": WD_NS})
+    root.set(f"{WD}version", version)
+    _child(root, "Default_Batch_ID", default_batch_id)
+    for row in rows:
+        root.append(input_data(row))
+    return root
+
+
 def envelope(body: etree._Element) -> etree._Element:
     """The request inside a SOAP 1.1 envelope, with no security header.
 

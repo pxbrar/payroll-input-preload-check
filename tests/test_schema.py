@@ -155,6 +155,39 @@ def test_file_with_errors_writes_no_requests(schema, tmp_path):
     assert "Do not load this file" in (tmp_path / "report.md").read_text(encoding="utf-8")
 
 
+def test_bulk_import_request_is_valid(schema, rows):
+    assert schema.validate(builder.import_request(rows, schema.version, "2027-01-A")) == []
+
+
+def test_bulk_import_without_a_default_batch_id_is_refused(schema, rows):
+    request = builder.import_request(rows, schema.version, "2027-01-A")
+    request.remove(request.find(f"{WD}Default_Batch_ID"))
+    assert schema.validate(request) != []
+
+
+def test_import_writes_one_request_holding_every_row(schema, rows, tmp_path):
+    code = cli.run([str(SAMPLES / "payroll_inputs.csv"), "--wsdl", str(schema.path), "--out", str(tmp_path), "--operation", "import"])
+    assert code == cli.EXIT_OK
+    written = list((tmp_path / "requests").glob("*.xml"))
+    assert len(written) == 1
+    body = etree.parse(str(written[0])).getroot().find("{http://schemas.xmlsoap.org/soap/envelope/}Body")[0]
+    assert body.tag == f"{WD}Import_Payroll_Input_Request"
+    assert body.find(f"{WD}Default_Batch_ID").text == "2027-01-A"
+    assert len(body.findall(f"{WD}Payroll_Input_Data")) == len(rows)
+    assert schema.validate(body) == []
+
+
+def test_import_without_any_batch_id_is_a_usage_error(schema, tmp_path):
+    source = tmp_path / "inputs.csv"
+    source.write_text(
+        "employee_id,component_type,component_code,start_date,end_date,amount\n"
+        "21001,earning,SPOT_BONUS,2027-01-01,2027-01-15,500\n",
+        encoding="utf-8",
+    )
+    code = cli.run([str(source), "--wsdl", str(schema.path), "--out", str(tmp_path / "out"), "--operation", "import"])
+    assert code == cli.EXIT_USAGE
+
+
 def test_requests_from_an_earlier_run_are_removed(schema, tmp_path):
     cli.run([str(SAMPLES / "payroll_inputs.csv"), "--wsdl", str(schema.path), "--out", str(tmp_path)])
     assert list((tmp_path / "requests").glob("*.xml"))

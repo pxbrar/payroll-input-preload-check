@@ -1,6 +1,6 @@
 # Payroll input pre-load check
 
-A command-line tool that checks a spreadsheet of one-time earnings and deductions before it is loaded into Workday Payroll, then builds the `Submit_Payroll_Input` requests for the rows that pass.
+A command-line tool that checks a spreadsheet of one-time earnings and deductions before it is loaded into Workday Payroll, then builds the payroll input requests for it.
 
 A payroll load that fails does so late: at the point of loading, or worse, after it has paid someone twice. This tool moves the failure earlier. It reads the same file a payroll analyst would hand to an EIB, says exactly which rows are wrong and why, and refuses to build anything until the whole file is clean.
 
@@ -32,7 +32,16 @@ python -m payroll_preload samples/payroll_inputs.csv --wsdl schemas/v47.1/Payrol
 
 Without `--wsdl` the rows are still checked, but no requests are built.
 
-`--rows-per-request` sets how many payroll inputs go in one request. The default is 1, so that one rejected input cannot take others with it.
+### Two ways to build the requests
+
+Workday's Payroll service has two operations for this, and both carry their inputs in the same schema type:
+
+| `--operation` | Workday operation | Workday's description | What is written |
+|---|---|---|---|
+| `submit` (default) | `Submit_Payroll_Input` | Add or update payroll input from external systems | One request per row, so one rejected input cannot take others with it. `--rows-per-request` groups them |
+| `import` | `Import_Payroll_Input` | Bulk add or update | One request for the whole file. Workday's Payroll course manual names this operation for EIB uploads |
+
+`import` needs a `Default_Batch_ID`, which the schema requires. The tool uses the batch ID most rows carry, or `--default-batch-id`.
 
 ### Getting the WSDL
 
@@ -87,14 +96,15 @@ Run on 30 December 2026 against Workday's Payroll WSDL for versions 46.2 and 47.
 
 | Check | Result |
 |---|---|
-| All tests, with both WSDL versions present | 113 passed |
-| The clean sample file, 6 rows | 6 requests written, each valid against v46.2 and against v47.1 |
+| All tests, with both WSDL versions present | 121 passed |
+| The clean sample file, 6 rows, as `submit` | 6 requests written, each valid against v46.2 and against v47.1 |
+| The same file as `import` | 1 bulk request holding all 6 inputs, valid against both versions |
 | The sample file with 15 planted mistakes | Every planted mistake found, on the right line, and nothing else flagged |
 | Every rule exercised by the planted file | All 13 |
 
 A check that passes proves little unless it has been shown to fail, so:
 
-- **The schema validator is shown to refuse.** Eight deliberately broken requests are each rejected under both versions: a missing start date, seven decimal places, both an earning and a deduction, elements out of order, an element that is not in the schema, no payroll input at all, text in a date, and an ID with no type.
+- **The schema validator is shown to refuse.** Nine deliberately broken requests are each rejected under both versions: a missing start date, seven decimal places, both an earning and a deduction, elements out of order, an element that is not in the schema, no payroll input at all, text in a date, an ID with no type, and a bulk import with no default batch ID.
 - **The tool and the schema agree on numbers.** For 17 values, including the edges at 26 digits and 6 decimal places, the row check refuses exactly the ones the schema refuses.
 
 To repeat it, put the WSDL in `schemas/` as above and run:
@@ -104,9 +114,9 @@ pip install lxml pytest
 python -m pytest -q -rs
 ```
 
-The tests also run on every push through GitHub Actions. The WSDL is not in the repository, so the schema tests are skipped there, and the run says so: 44 tests run and 35 are skipped. The schema results above are from a local run.
+The tests also run on every push through GitHub Actions. The WSDL is not in the repository, so the schema tests are skipped there, and the run says so: 44 tests run and 39 are skipped. The schema results above are from a local run.
 
-`samples/` holds the two input files, a real report for each, and one real request.
+`samples/` holds the two input files, a real report for each, and one real request of each kind.
 
 ## SoapUI run
 
@@ -134,6 +144,7 @@ Still mine to do: the SoapUI run, and a run against a development tenant once I 
 ## Sources
 
 - Workday Payroll web service, versions 46.2 and 47.1: the WSDL and the documentation inside it.
+- Workday's Payroll for Administrators course manual, Payroll Input chapter: https://doc.workday.com/workday-education/en-us/course-manuals/payroll-for-administrators/payroll-input.html
 - Workday Developer Program examples, `payroll-input-agent-skill` and `soap-version-compare`: https://github.com/Workday/WorkdayDeveloperProgram (Apache-2.0).
 
 All workers, IDs, codes and amounts in `samples/` are invented.

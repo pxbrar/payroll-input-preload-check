@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from . import builder, report, rules
-from .schema import PayrollSchema, SchemaError
+from .schema import IMPORT, PayrollSchema, SchemaError
 
 EXIT_OK = 0
 EXIT_ERRORS = 1
@@ -38,7 +38,11 @@ def run(argv: list[str] | None = None) -> int:
     parser.add_argument("csv", type=Path, help="the payroll input file")
     parser.add_argument("--wsdl", type=Path, help="Workday's Payroll WSDL. Without it the rows are checked but no requests are built.")
     parser.add_argument("--out", type=Path, default=Path("out"), help="folder for the report and the requests (default: out)")
-    parser.add_argument("--rows-per-request", type=int, default=1, help="payroll inputs per request (default: 1)")
+    parser.add_argument("--operation", choices=("submit", "import"), default="submit",
+                        help="submit: Submit_Payroll_Input, one request per group of rows (default). "
+                             "import: Import_Payroll_Input, the bulk operation, one request for the file")
+    parser.add_argument("--rows-per-request", type=int, default=1, help="with submit, payroll inputs per request (default: 1)")
+    parser.add_argument("--default-batch-id", help="with import, the Default_Batch_ID. Defaults to the batch ID most rows use")
     args = parser.parse_args(argv)
 
     if args.rows_per_request < 1:
@@ -80,9 +84,20 @@ def run(argv: list[str] | None = None) -> int:
             stale.unlink()
 
     if schema and not failed and rows:
+        if args.operation == "import":
+            if IMPORT not in schema.operations:
+                print(f"{args.wsdl} does not define {IMPORT}.", file=sys.stderr)
+                return EXIT_USAGE
+            batch_ids = [row["batch_id"] for row in rows if row["batch_id"]]
+            default_batch = args.default_batch_id or (max(set(batch_ids), key=batch_ids.count) if batch_ids else "")
+            if not default_batch:
+                print("Import needs a Default_Batch_ID. Give --default-batch-id or put a batch_id in the file.", file=sys.stderr)
+                return EXIT_USAGE
+            bodies = [builder.import_request(rows, schema.version, default_batch)]
+        else:
+            bodies = [builder.request(group, schema.version) for group in batches(rows, args.rows_per_request)]
         documents = []
-        for group in batches(rows, args.rows_per_request):
-            body = builder.request(group, schema.version)
+        for body in bodies:
             problems = schema.validate(body)
             if problems:
                 # The row checks passed but the schema refused the request: a fault in this tool.
@@ -101,7 +116,7 @@ def run(argv: list[str] | None = None) -> int:
 
     errors = sum(1 for finding in findings if finding.severity == rules.ERROR)
     warnings = len(findings) - errors
-    print(f"{len(rows)} rows, {errors} errors, {warnings} warnings, {written} requests written. Report: {args.out / 'report.md'}")
+    print(f"Rows: {len(rows)}. Errors: {errors}. Warnings: {warnings}. Requests written: {written}. Report: {args.out / 'report.md'}")
     return EXIT_ERRORS if failed else EXIT_OK
 
 

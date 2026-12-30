@@ -19,8 +19,9 @@ WSDL = "{http://schemas.xmlsoap.org/wsdl/}"
 WD_NS = "urn:com.workday/bsvc"
 WD = f"{{{WD_NS}}}"
 
-OPERATION = "Submit_Payroll_Input"
-REQUEST_ELEMENT = "Submit_Payroll_Input_Request"
+SUBMIT = "Submit_Payroll_Input"  # one request per input or small group, answered at once
+IMPORT = "Import_Payroll_Input"  # one bulk request, the operation Workday names for EIB uploads
+# Both operations carry their inputs in this one type.
 DATA_TYPE = "Submit_Payroll_Input_DataType"
 
 # External entities and network access stay off: a WSDL is a downloaded file.
@@ -50,13 +51,13 @@ class PayrollSchema:
             raise SchemaError(f"{self.path} has no embedded schema. Is it a WSDL?")
         self._schema_el = schema_el
 
-        operations = {
+        self.operations = {
             op.get("name")
             for port in root.findall(f"{WSDL}portType")
             for op in port.findall(f"{WSDL}operation")
         }
-        if OPERATION not in operations:
-            raise SchemaError(f"{self.path} does not define {OPERATION}. Use the Payroll WSDL.")
+        if SUBMIT not in self.operations:
+            raise SchemaError(f"{self.path} does not define {SUBMIT}. Use the Payroll WSDL.")
 
         try:
             self._validator = etree.XMLSchema(etree.ElementTree(copy.deepcopy(schema_el)))

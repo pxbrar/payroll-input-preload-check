@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wd="urn:com.workday/bsvc">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <wd:Import_Payroll_Input_Request wd:version="v47.1">
+      <wd:Default_Batch_ID>2027-01-A</wd:Default_Batch_ID>
+      <wd:Payroll_Input_Data>
+        <wd:Batch_ID>2027-01-A</wd:Batch_ID>
+        <wd:Ongoing_Input>false</wd:Ongoing_Input>
+        <wd:Start_Date>2027-01-01</wd:Start_Date>
+        <wd:End_Date>2027-01-15</wd:End_Date>
+        <wd:Worker_Reference>
+          <wd:ID wd:type="Employee_ID">21001</wd:ID>
+        </wd:Worker_Reference>
+        <wd:Earning_Reference>
+          <wd:ID wd:type="Earning_Code">SPOT_BONUS</wd:ID>
+        </wd:Earning_Reference>
+        <wd:Amount>500.00</wd:Amount>
+        <wd:Adjustment>false</wd:Adjustment>
+        <wd:Comment>Q4 spot bonus</wd:Comment>
+        <wd:Currency_Reference>
+          <wd:ID wd:type="Currency_ID">CAD</wd:ID>
+        </wd:Currency_Reference>
+      </wd:Payroll_Input_Data>
+      <wd:Payroll_Input_Data>
+        <wd:Batch_ID>2027-01-A</wd:Batch_ID>
+        <wd:Ongoing_Input>false</wd:Ongoing_Input>
+        <wd:Start_Date>2027-01-01</wd:Start_Date>
+        <wd:End_Date>2027-01-15</wd:End_Date>
+        <wd:Worker_Reference>
+          <wd:ID wd:type="Employee_ID">21002</wd:ID>
+        </wd:Worker_Reference>
+        <wd:Earning_Reference>
+          <wd:ID wd:type="Earning_Code">REFERRAL_BONUS</wd:ID>
+        </wd:Earning_Reference>
+        <wd:Amount>1000.00</wd:Amount>
+        <wd:Adjustment>false</wd:Adjustment>
+        <wd:Currency_Reference>
+          <wd:ID wd:type="Currency_ID">CAD</wd:ID>
+        </wd:Currency_Reference>
+      </wd:Payroll_Input_Data>
+      <wd:Payroll_Input_Data>
+        <wd:Batch_ID>2027-01-A</wd:Batch_ID>
+        <wd:Ongoing_Input>false</wd:Ongoing_Input>
+        <wd:Start_Date>2027-01-01</wd:Start_Date>
+        <wd:End_Date>2027-01-15</wd:End_Date>
+        <wd:Worker_Reference>
+          <wd:ID wd:type="Employee_ID">21003</wd:ID>
+        </wd:Worker_Reference>
+        <wd:Position_Reference>
+          <wd:ID wd:type="Position_ID">P-00412</wd:ID>
+        </wd:Position_Reference>
+        <wd:Earning_Reference>
+          <wd:ID wd:type="Earning_Code">OVERTIME_ADJ</wd:ID>
+        </wd:Earning_Reference>
+        <wd:Hours>7.5</wd:Hours>
+        <wd:Rate>31.25</wd:Rate>
+        <wd:Adjustment>false</wd:Adjustment>
+        <wd:Comment>Missed overtime on 28 December</wd:Comment>
+        <wd:Currency_Reference>
+          <wd:ID wd:type="Currency_ID">CAD</wd:ID>
+        </wd:Currency_Reference>
+      </wd:Payroll_Input_Data>
+      <wd:Payroll_Input_Data>
+        <wd:Batch_ID>2027-01-A</wd:Batch_ID>
+        <wd:Ongoing_Input>true</wd:Ongoing_Input>
+        <wd:Start_Date>2027-01-01</wd:Start_Date>
+        <wd:Worker_Reference>
+          <wd:ID wd:type="Employee_ID">21004</wd:ID>
+        </wd:Worker_Reference>
+        <wd:Deduction_Reference>
+          <wd:ID wd:type="Deduction_Code">PARKING</wd:ID>
+        </wd:Deduction_Reference>
+        <wd:Amount>45.00</wd:Amount>
+        <wd:Adjustment>false</wd:Adjustment>
+        <wd:Comment>Monthly parking starts</wd:Comment>
+        <wd:Currency_Reference>
+          <wd:ID wd:type="Currency_ID">CAD</wd:ID>
+        </wd:Currency_Reference>
+      </wd:Payroll_Input_Data>
+      <wd:Payroll_Input_Data>
+        <wd:Batch_ID>2027-01-A</wd:Batch_ID>
+        <wd:Ongoing_Input>false</wd:Ongoing_Input>
+        <wd:Start_Date>2027-01-01</wd:Start_Date>
+        <wd:End_Date>2027-01-15</wd:End_Date>
+        <wd:Worker_Reference>
+          <wd:ID wd:type="Employee_ID">21005</wd:ID>
+        </wd:Worker_Reference>
+        <wd:Deduction_Reference>
+          <wd:ID wd:type="Deduction_Code">PARKING</wd:ID>
+        </wd:Deduction_Reference>
+        <wd:Amount>-45.00</wd:Amount>
+        <wd:Adjustment>true</wd:Adjustment>
+        <wd:Comment>Refund of parking charged in error</wd:Comment>
+        <wd:Currency_Reference>
+          <wd:ID wd:type="Currency_ID">CAD</wd:ID>
+        </wd:Currency_Reference>
+      </wd:Payroll_Input_Data>
+      <wd:Payroll_Input_Data>
+        <wd:Batch_ID>2027-01-A</wd:Batch_ID>
+        <wd:Ongoing_Input>false</wd:Ongoing_Input>
+        <wd:Start_Date>2027-01-01</wd:Start_Date>
+        <wd:End_Date>2027-01-15</wd:End_Date>
+        <wd:Worker_Reference>
+          <wd:ID wd:type="Employee_ID">21006</wd:ID>
+        </wd:Worker_Reference>
+        <wd:Earning_Reference>
+          <wd:ID wd:type="Earning_Code">RELOCATION</wd:ID>
+        </wd:Earning_Reference>
+        <wd:Amount>2500</wd:Amount>
+        <wd:Adjustment>false</wd:Adjustment>
+        <wd:Currency_Reference>
+          <wd:ID wd:type="Currency_ID">CAD</wd:ID>
+        </wd:Currency_Reference>
+      </wd:Payroll_Input_Data>
+    </wd:Import_Payroll_Input_Request>
+  </soapenv:Body>
+</soapenv:Envelope>
