@@ -1,0 +1,13 @@
+[project]
+name = "payroll-input-preload-check"
+version = "0.1.0"
+description = "Checks a spreadsheet of payroll inputs against Workday's Payroll schema before it is loaded."
+requires-python = ">=3.10"
+dependencies = ["lxml>=5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

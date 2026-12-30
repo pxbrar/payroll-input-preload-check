@@ -1,0 +1,17 @@
+employee_id,position_id,component_type,component_code,start_date,end_date,ongoing,amount,hours,rate,adjustment,currency,batch_id,comment
+21001,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,500.00,,,N,CAD,2027-01-A,Clean row for comparison
+,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,500.00,,,N,CAD,2027-01-A,No worker ID
+21003,,bonus,SPOT_BONUS,2027-01-01,2027-01-15,N,500.00,,,N,CAD,2027-01-A,Type is not earning or deduction
+21004,,earning,,2027-01-01,2027-01-15,N,500.00,,,N,CAD,2027-01-A,No component code
+21005,,earning,SPOT_BONUS,01/15/2027,2027-01-15,N,500.00,,,N,CAD,2027-01-A,Start date in the wrong format
+21006,,earning,SPOT_BONUS,2027-01-15,2027-01-01,N,500.00,,,N,CAD,2027-01-A,End date before start date
+21007,,earning,SPOT_BONUS,2027-01-01,,N,500.00,,,N,CAD,2027-01-A,One-time entry with no end date
+21008,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,"1,250.00",,,N,CAD,2027-01-A,Thousands separator in the amount
+21009,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,12.1234567,,,N,CAD,2027-01-A,Seven decimal places
+21010,,earning,SPOT_BONUS,2027-01-01,2027-01-15,maybe,500.00,,,N,CAD,2027-01-A,Ongoing flag is not Y or N
+21011,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,500.00,,,N,CA,2027-01-A,Two-letter currency
+21012,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,,,,N,CAD,2027-01-A,No amount hours or rate
+21013,,deduction,PARKING,2027-01-01,2027-01-15,N,-75.00,,,N,CAD,2027-01-A,Negative value but not an adjustment
+21014,,earning,REFERRAL_BONUS,2027-01-01,2027-01-15,N,1000.00,,,N,CAD,2027-01-A,First of two identical rows
+21014,,earning,REFERRAL_BONUS,2027-01-01,2027-01-15,N,1000.00,,,N,CAD,2027-01-A,Second of two identical rows
+21015,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,500.00,,,N,CAD,2027-01-B,Different batch ID

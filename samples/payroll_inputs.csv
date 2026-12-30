@@ -1,0 +1,7 @@
+employee_id,position_id,component_type,component_code,start_date,end_date,ongoing,amount,hours,rate,adjustment,currency,batch_id,comment
+21001,,earning,SPOT_BONUS,2027-01-01,2027-01-15,N,500.00,,,N,CAD,2027-01-A,Q4 spot bonus
+21002,,earning,REFERRAL_BONUS,2027-01-01,2027-01-15,N,1000.00,,,N,CAD,2027-01-A,
+21003,P-00412,earning,OVERTIME_ADJ,2027-01-01,2027-01-15,N,,7.5,31.25,N,CAD,2027-01-A,Missed overtime on 28 December
+21004,,deduction,PARKING,2027-01-01,,Y,45.00,,,N,CAD,2027-01-A,Monthly parking starts
+21005,,deduction,PARKING,2027-01-01,2027-01-15,N,-45.00,,,Y,CAD,2027-01-A,Refund of parking charged in error
+21006,,earning,RELOCATION,2027-01-01,2027-01-15,N,2500,,,N,CAD,2027-01-A,

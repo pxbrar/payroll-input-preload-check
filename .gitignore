@@ -1,0 +1,6 @@
+# Workday's WSDL files are downloaded, not redistributed here. See README.
+schemas/
+out/
+__pycache__/
+.pytest_cache/
+*.pyc
