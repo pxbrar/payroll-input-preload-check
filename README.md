@@ -120,9 +120,13 @@ A GitHub Actions workflow runs the tests on every push. The WSDL is not in the r
 
 ## SoapUI run
 
-The generated requests are also checked in SoapUI against a mock of the Payroll service built from the same WSDL. Steps and results are in [docs/soapui-run.md](docs/soapui-run.md).
+I also ran the tool on my own machine and put its six requests through SoapUI Open Source 5.10.1, against a mock of the Payroll service built from the same WSDL, on 30 December 2026:
 
-Status: not run yet.
+- All six requests were sent to the mock and each got a `Submit_Payroll_Input_Response` back.
+- SoapUI's own Validate reported the first request as valid. The result for the other five was not recorded.
+- SoapUI refused two controls: a request with the start date changed to `01/15/2027`, and its own placeholder sample request, with 18 errors.
+
+Steps and the full results table are in [docs/soapui-run.md](docs/soapui-run.md).
 
 ## What is not verified
 
@@ -137,9 +141,9 @@ The tool also covers only the common fields. Worktags, run categories, additiona
 
 ## How it was built
 
-I planned this tool with an AI coding assistant (Claude) and approved the design. The assistant wrote the code and the tests and ran them. I downloaded the two Workday Payroll WSDL files the checks run against.
+I planned this tool with an AI coding assistant (Claude) and approved the design. The assistant wrote the code and the tests and ran them. I downloaded the two Workday Payroll WSDL files the checks run against, ran the tool on my own machine, and did the SoapUI run.
 
-Still mine to do: the SoapUI run, and a run against a development tenant once I have one.
+Still mine to do: a run against a development tenant once I have one.
 
 ## Sources
 
