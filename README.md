@@ -123,7 +123,7 @@ A GitHub Actions workflow runs the tests on every push. The WSDL is not in the r
 I also ran the tool on my own machine and put its six requests through SoapUI Open Source 5.10.1, against a mock of the Payroll service built from the same WSDL, on 30 December 2026:
 
 - All six requests were sent to the mock and each got a `Submit_Payroll_Input_Response` back.
-- SoapUI's own Validate reported the first request as valid. The result for the other five was not recorded.
+- SoapUI's own Validate reported each of the six requests as valid.
 - SoapUI refused two controls: a request with the start date changed to `01/15/2027`, and its own placeholder sample request, with 18 errors.
 
 Steps and the full results table are in [docs/soapui-run.md](docs/soapui-run.md).

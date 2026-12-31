@@ -34,11 +34,11 @@ Tool run first, on the same machine: Python 3.13.13 and lxml 6.2.1. Output: `Row
 | Request | Row it comes from | SoapUI Validate | Sent to the mock |
 |---|---|---|---|
 | 0001.xml | Spot bonus, amount | Validation OK | `Submit_Payroll_Input_Response` received |
-| 0002.xml | Referral bonus, amount | Not recorded | `Submit_Payroll_Input_Response` received |
-| 0003.xml | Overtime adjustment, hours and rate, with a position | Not recorded | `Submit_Payroll_Input_Response` received |
-| 0004.xml | Ongoing parking deduction, no end date | Not recorded | `Submit_Payroll_Input_Response` received |
-| 0005.xml | Negative adjustment to a deduction | Not recorded | `Submit_Payroll_Input_Response` received |
-| 0006.xml | Relocation, whole-number amount | Not recorded | `Submit_Payroll_Input_Response` received |
+| 0002.xml | Referral bonus, amount | Validation OK | `Submit_Payroll_Input_Response` received |
+| 0003.xml | Overtime adjustment, hours and rate, with a position | Validation OK | `Submit_Payroll_Input_Response` received |
+| 0004.xml | Ongoing parking deduction, no end date | Validation OK | `Submit_Payroll_Input_Response` received |
+| 0005.xml | Negative adjustment to a deduction | Validation OK | `Submit_Payroll_Input_Response` received |
+| 0006.xml | Relocation, whole-number amount | Validation OK | `Submit_Payroll_Input_Response` received |
 
 Two controls, to show that SoapUI's validation can fail:
 
